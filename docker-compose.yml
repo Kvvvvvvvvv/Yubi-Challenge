@@ -1,0 +1,109 @@
+name: voiceguard
+# Full mode: PostgreSQL (queue of record) + Redis (wake-up signal, heartbeats)
+# + API (no in-process workers) + separately scaled worker processes.
+#   make up-full          (= docker compose up --build -d)
+#   docker compose up -d --scale worker=4
+# The `test` profile runs the whole suite including the PostgreSQL variants:
+#   make test-pg          (= docker compose --profile test run --rm tests)
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql+psycopg://voiceguard:voiceguard@postgres:5432/voiceguard
+  REDIS_URL: redis://redis:6379/0
+  EVAL_MODE: rule_only
+  LOG_LEVEL: INFO
+
+services:
+  postgres:
+    image: postgres:16.6-alpine@sha256:1d04b9ba1d4996401f2552b51beda8187f175c0645c091e4781134fc9c9a3eef
+    environment:
+      POSTGRES_USER: voiceguard
+      POSTGRES_PASSWORD: voiceguard
+      POSTGRES_DB: voiceguard
+    # Connection budget (each process has ONE pool; see DB_POOL_* below):
+    #   api    4 uvicorn procs x (8 + 4 overflow)          = 48
+    #   worker 2 containers   x (6 + 0)                    = 12   (24 at --scale worker=4)
+    #   + admin/psql headroom                              -> max_connections 150
+    command: ["postgres", "-c", "max_connections=150"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voiceguard -d voiceguard"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.4.1-alpine3.20@sha256:c1e88455c85225310bbea54816e9c3f4b5295815e6dbf80c34d40afc6df28275
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    image: voiceguard:local
+    environment:
+      <<: *app-env
+      WORKER_ENABLED: "false"
+      SEED_ON_START: "true"
+      WEB_CONCURRENCY: "4"
+      DB_POOL_SIZE: "8"
+      DB_MAX_OVERFLOW: "4"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    image: voiceguard:local   # built by the api service
+    pull_policy: never
+    command: ["python", "-m", "voiceguard.workers.main"]
+    environment:
+      <<: *app-env
+      WORKER_CONCURRENCY: "4"
+      DB_POOL_SIZE: "6"        # 4 worker threads + reaper + heartbeat headroom
+      DB_MAX_OVERFLOW: "0"
+    healthcheck:  # alive = this container's workers refreshed their Redis heartbeat (15 s TTL)
+      test: ["CMD", "python", "-c", "import os,socket,redis,sys; r=redis.Redis.from_url(os.environ['REDIS_URL']); sys.exit(0 if r.keys('vg:worker:'+socket.gethostname()+'-*') else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    deploy:
+      replicas: 2
+    depends_on:
+      api: { condition: service_started }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  # ---- test profile: throwaway database (tests DROP SCHEMA) ----
+  postgres-test:
+    profiles: ["test"]
+    image: postgres:16.6-alpine@sha256:1d04b9ba1d4996401f2552b51beda8187f175c0645c091e4781134fc9c9a3eef
+    environment:
+      POSTGRES_USER: vg
+      POSTGRES_PASSWORD: vg
+      POSTGRES_DB: vg
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vg -d vg"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    image: voiceguard-test:local
+    environment:
+      VG_TEST_POSTGRES_URL: postgresql+psycopg://vg:vg@postgres-test:5432/vg
+    depends_on:
+      postgres-test: { condition: service_healthy }
+
+volumes:
+  pgdata:

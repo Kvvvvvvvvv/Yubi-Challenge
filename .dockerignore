@@ -1,0 +1,11 @@
+.git
+.venv
+var
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.hypothesis
+src/frontend/node_modules
+src/frontend/dist
+load_tests/results
+.env

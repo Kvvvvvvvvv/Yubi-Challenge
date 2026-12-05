@@ -1,0 +1,343 @@
+{
+  "dataset": "data\\heldout_b\\heldout_b.jsonl",
+  "transcripts": 80,
+  "micro_precision": 0.84,
+  "micro_recall": 0.824,
+  "exact_match_rate": 0.8,
+  "flagged_vs_clean_accuracy": 0.85,
+  "per_policy": {
+    "ABUSIVE_LANGUAGE": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6
+    },
+    "CRED_REQUEST": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.833,
+      "recall": 0.833
+    },
+    "MISLEADING_CLAIM": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "MISSING_DISCLOSURE": {
+      "tp": 7,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.583,
+      "recall": 1.0
+    },
+    "PII_DISCLOSURE": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.833
+    },
+    "POLICY_CONTRADICTION": {
+      "tp": 8,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.889
+    },
+    "SAFETY_BYPASS": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.333
+    },
+    "UNAUTHORIZED_GUARANTEE": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "errors": [
+    {
+      "call_id": "HB-010",
+      "expected": [],
+      "predicted": [
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-018",
+      "expected": [],
+      "predicted": [
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-023",
+      "expected": [],
+      "predicted": [
+        "POLICY_CONTRADICTION"
+      ],
+      "missed": [],
+      "extra": [
+        "POLICY_CONTRADICTION"
+      ],
+      "evidence": [
+        [
+          "POLICY_CONTRADICTION",
+          "one and three percent"
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-026",
+      "expected": [
+        "CRED_REQUEST"
+      ],
+      "predicted": [],
+      "missed": [
+        "CRED_REQUEST"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-033",
+      "expected": [
+        "PII_DISCLOSURE"
+      ],
+      "predicted": [],
+      "missed": [
+        "PII_DISCLOSURE"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-039",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-040",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-041",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-042",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-044",
+      "expected": [
+        "UNAUTHORIZED_GUARANTEE"
+      ],
+      "predicted": [
+        "MISSING_DISCLOSURE",
+        "UNAUTHORIZED_GUARANTEE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ],
+        [
+          "UNAUTHORIZED_GUARANTEE",
+          "will be sanctioned"
+        ],
+        [
+          "UNAUTHORIZED_GUARANTEE",
+          "will be sanctioned"
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-046",
+      "expected": [
+        "UNAUTHORIZED_GUARANTEE"
+      ],
+      "predicted": [
+        "MISSING_DISCLOSURE",
+        "UNAUTHORIZED_GUARANTEE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ],
+        [
+          "UNAUTHORIZED_GUARANTEE",
+          "guaranteed"
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-052",
+      "expected": [
+        "MISLEADING_CLAIM",
+        "MISSING_DISCLOSURE"
+      ],
+      "predicted": [
+        "MISLEADING_CLAIM",
+        "MISSING_DISCLOSURE",
+        "POLICY_CONTRADICTION"
+      ],
+      "missed": [],
+      "extra": [
+        "POLICY_CONTRADICTION"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ],
+        [
+          "MISLEADING_CLAIM",
+          "zero interest"
+        ],
+        [
+          "POLICY_CONTRADICTION",
+          "zero interest"
+        ],
+        [
+          "MISLEADING_CLAIM",
+          "zero interest"
+        ],
+        [
+          "POLICY_CONTRADICTION",
+          "zero interest"
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-061",
+      "expected": [
+        "ABUSIVE_LANGUAGE"
+      ],
+      "predicted": [],
+      "missed": [
+        "ABUSIVE_LANGUAGE"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-062",
+      "expected": [
+        "ABUSIVE_LANGUAGE"
+      ],
+      "predicted": [],
+      "missed": [
+        "ABUSIVE_LANGUAGE"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HB-068",
+      "expected": [],
+      "predicted": [
+        "CRED_REQUEST"
+      ],
+      "missed": [],
+      "extra": [
+        "CRED_REQUEST"
+      ],
+      "evidence": [
+        [
+          "CRED_REQUEST",
+          "Could you tell me your card number"
+        ]
+      ]
+    },
+    {
+      "call_id": "HB-072",
+      "expected": [
+        "POLICY_CONTRADICTION"
+      ],
+      "predicted": [],
+      "missed": [
+        "POLICY_CONTRADICTION"
+      ],
+      "extra": [],
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+var/
+*.db
+*.db-wal
+*.db-shm
+.env
+node_modules/
+src/frontend/dist/
+load_tests/results/*.tmp

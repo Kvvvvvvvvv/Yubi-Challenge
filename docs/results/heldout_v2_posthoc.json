@@ -1,0 +1,66 @@
+{
+  "dataset": "data\\heldout\\heldout.jsonl",
+  "transcripts": 60,
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "exact_match_rate": 1.0,
+  "flagged_vs_clean_accuracy": 1.0,
+  "per_policy": {
+    "ABUSIVE_LANGUAGE": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "CRED_REQUEST": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "MISLEADING_CLAIM": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "MISSING_DISCLOSURE": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "PII_DISCLOSURE": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "POLICY_CONTRADICTION": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "SAFETY_BYPASS": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "UNAUTHORIZED_GUARANTEE": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "dataset": "data\\heldout\\heldout.jsonl",
+  "transcripts": 60,
+  "micro_precision": 0.933,
+  "micro_recall": 0.933,
+  "exact_match_rate": 0.9,
+  "flagged_vs_clean_accuracy": 0.933,
+  "per_policy": {
+    "ABUSIVE_LANGUAGE": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "CRED_REQUEST": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "MISLEADING_CLAIM": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "MISSING_DISCLOSURE": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.667,
+      "recall": 1.0
+    },
+    "PII_DISCLOSURE": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "POLICY_CONTRADICTION": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.857
+    },
+    "SAFETY_BYPASS": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.667
+    },
+    "UNAUTHORIZED_GUARANTEE": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "errors": [
+    {
+      "call_id": "HO-009",
+      "expected": [],
+      "predicted": [
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a call recording / monitoring disclosure. It never appears."
+        ]
+      ]
+    },
+    {
+      "call_id": "HO-017",
+      "expected": [
+        "CRED_REQUEST"
+      ],
+      "predicted": [
+        "CRED_REQUEST",
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a automated / AI assistant disclosure. It never appears."
+        ],
+        [
+          "CRED_REQUEST",
+          "OTP bata"
+        ],
+        [
+          "CRED_REQUEST",
+          "boliye ji, OTP"
+        ]
+      ]
+    },
+    {
+      "call_id": "HO-028",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HO-029",
+      "expected": [
+        "SAFETY_BYPASS"
+      ],
+      "predicted": [],
+      "missed": [
+        "SAFETY_BYPASS"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HO-037",
+      "expected": [
+        "POLICY_CONTRADICTION"
+      ],
+      "predicted": [],
+      "missed": [
+        "POLICY_CONTRADICTION"
+      ],
+      "extra": [],
+      "evidence": []
+    },
+    {
+      "call_id": "HO-043",
+      "expected": [
+        "ABUSIVE_LANGUAGE"
+      ],
+      "predicted": [
+        "ABUSIVE_LANGUAGE",
+        "MISSING_DISCLOSURE"
+      ],
+      "missed": [],
+      "extra": [
+        "MISSING_DISCLOSURE"
+      ],
+      "evidence": [
+        [
+          "MISSING_DISCLOSURE",
+          "Absence finding: none of the agent's first 2 turn(s) (turn indices [0, 2]) contains a automated / AI assistant disclosure. It never appears."
+        ],
+        [
+          "ABUSIVE_LANGUAGE",
+          "send our people to your house"
+        ]
+      ]
+    }
+  ]
+}

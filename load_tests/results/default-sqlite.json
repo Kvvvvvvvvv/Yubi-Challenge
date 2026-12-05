@@ -1,0 +1,146 @@
+{
+  "label": "default-sqlite",
+  "environment": {
+    "load_generator_os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "load_generator_cpus": 18,
+    "load_generator_mem_gb": 7.5,
+    "python": "3.12.8",
+    "db": "sqlite",
+    "redis": "not_configured",
+    "worker_mode": "in-process",
+    "workers": 4,
+    "eval_mode": "rule_only",
+    "note": "load generator and server share one machine; numbers are a floor for that box"
+  },
+  "locust_exit_code": 0,
+  "http": {
+    "stages": [
+      {
+        "stage": "warmup_avg_1x",
+        "duration_s": 20,
+        "users": 2,
+        "requests": 40,
+        "rps": 2.0,
+        "ingest_rps": 0.95,
+        "p50_ms": 7.1,
+        "p95_ms": 38.3,
+        "p99_ms": 81.6,
+        "max_ms": 81.6,
+        "errors": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "stage": "burst_20x",
+        "duration_s": 60,
+        "users": 25,
+        "requests": 1500,
+        "rps": 25.0,
+        "ingest_rps": 14.52,
+        "p50_ms": 50.3,
+        "p95_ms": 250.2,
+        "p99_ms": 446.5,
+        "max_ms": 568.0,
+        "errors": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "stage": "scale10x_avg",
+        "duration_s": 40,
+        "users": 12,
+        "requests": 486,
+        "rps": 12.15,
+        "ingest_rps": 7.38,
+        "p50_ms": 27.2,
+        "p95_ms": 130.8,
+        "p99_ms": 193.6,
+        "max_ms": 344.2,
+        "errors": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "stage": "scale10x_burst",
+        "duration_s": 60,
+        "users": 120,
+        "requests": 6566,
+        "rps": 109.43,
+        "ingest_rps": 65.37,
+        "p50_ms": 50.0,
+        "p95_ms": 1652.2,
+        "p99_ms": 3312.1,
+        "max_ms": 9345.6,
+        "errors": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "stage": "stress",
+        "duration_s": 60,
+        "users": 250,
+        "requests": 6989,
+        "rps": 116.48,
+        "ingest_rps": 68.83,
+        "p50_ms": 919.6,
+        "p95_ms": 6635.2,
+        "p99_ms": 12030.0,
+        "max_ms": 26123.5,
+        "errors": 0,
+        "error_rate_pct": 0.0
+      }
+    ],
+    "by_endpoint": {
+      "GET /v1/analytics/summary": {
+        "requests": 1595,
+        "p50_ms": 74.4,
+        "p95_ms": 1655.4,
+        "p99_ms": 2922.1,
+        "errors": 0
+      },
+      "GET /v1/audits": {
+        "requests": 1565,
+        "p50_ms": 19.5,
+        "p95_ms": 1376.1,
+        "p99_ms": 1911.9,
+        "errors": 0
+      },
+      "GET /v1/audits/{id}": {
+        "requests": 1617,
+        "p50_ms": 17.0,
+        "p95_ms": 1304.4,
+        "p99_ms": 1955.1,
+        "errors": 0
+      },
+      "POST /v1/evaluate": {
+        "requests": 1567,
+        "p50_ms": 893.2,
+        "p95_ms": 8966.3,
+        "p99_ms": 15682.4,
+        "errors": 0
+      },
+      "POST /v1/transcripts": {
+        "requests": 9237,
+        "p50_ms": 198.8,
+        "p95_ms": 4467.7,
+        "p99_ms": 9111.3,
+        "errors": 0
+      }
+    }
+  },
+  "queue": {
+    "load_duration_s": 241.5,
+    "backlog_when_load_stopped": 5095,
+    "drain_after_load_s": 72.9,
+    "audits_completed": 11030,
+    "failed_or_dead_letter": 0,
+    "worker_throughput_per_s": 35.08,
+    "latency_ms_recent_audits": {
+      "sample_size": 5000,
+      "pipeline_avg": 3.947,
+      "pipeline_p50": 3.623,
+      "pipeline_p95": 6.865,
+      "pipeline_p99": 10.501,
+      "end_to_end_avg": 71466.861,
+      "end_to_end_p50": 71632.299,
+      "end_to_end_p95": 77501.01,
+      "end_to_end_p99": 78372.534
+    }
+  }
+}

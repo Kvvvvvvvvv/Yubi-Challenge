@@ -1,8 +1,36 @@
-Submission Header: Problem 4 – AI Voice Agent Safety & Invariant Verification
-Candidate Name: Keerthivasan E
-Institution & Roll Identifier: VIT Chennai | 23BCE1659
-GitHub Repository Link: 
-Target Commit Hash: c788d7c4288af56e313bc9a1dd0c2564e786523b
+# 🎙️ Problem 04 — AI Voice Agent Safety & Invariant Verification
+
+> **Engineering Submission | VIT Chennai**
+
+---
+
+### Candidate Information
+
+| Field | Details |
+|:---|:---|
+| **Candidate** | Keerthivasan E |
+| **Institution** | Vellore Institute of Technology, Chennai |
+| **Roll Number** | 23BCE1659 |
+| **Problem Statement** | Problem 04 |
+| **Domain** | AI Voice Agents · Safety · Invariant Verification |
+
+### Repository
+
+🔗 **GitHub:** [Yubi-Challenge](https://github.com/Kvvvvvvvvv/Yubi-Challenge)
+
+### Submission Reference
+
+- **Target Commit:** `c788d7c4288af56e313bc9a1dd0c2564e786523b`
+- **Submission Status:** Final
+- **Branch:** `main`
+
+---
+
+<p align="center">
+  <b>Built with a focus on reliability, safety, and invariant-driven verification.</b>
+  <br/>
+  <sub>Problem 04 · AI Voice Agent Safety & Invariant Verification</sub>
+</p>
 
 ## 1. Problem Definition
 Audit every voice-agent call (100k/day) for credential requests, PII read-outs, KYC bypass, guarantees, misleading or out-of-range claims, abuse and missing disclosures. Each verdict needs evidence, a reproducible score, and an audit trail that survives retries, races and AI outages.
